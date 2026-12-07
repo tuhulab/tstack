@@ -16,7 +16,8 @@ One tree, the same names every time. Working results use a fixed path and may be
 ├── CITATION.cff                   # optional
 ├── LICENSE                        # optional
 ├── config/
-│   └── params.yaml                # parameters and paths; points at the sample sheet
+│   ├── params.yaml                # committed parameters and paths; points at the sample sheet
+│   └── local.yaml                 # gitignored machine-specific raw data path
 ├── metadata/
 │   ├── samplesheet.csv            # one row per sample
 │   └── data_dictionary.csv        # what each column means

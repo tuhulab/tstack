@@ -17,4 +17,4 @@ Repeated measures that are treated as independent make the standard error too sm
 
 ## Example
 
-Paired samples from the same subject use `~ subject + condition`. Several regions from one patient: estimate the within-patient correlation (`duplicateCorrelation` on the patient id) or collapse to one profile per patient and show the call survives. A contrast between subjects uses the covariates that differ between them. When the only replication is a split of one library, report the description and stop before a test.
+Paired samples from the same subject use `~ subject + condition`. For single-cell or spatial data, aggregate raw counts to pseudobulk (one profile per biological unit and cell type) before running differential expression. Several regions from one patient: estimate the within-patient correlation (`duplicateCorrelation` on the patient id) or collapse to one profile per patient and show the call survives. A contrast between subjects uses the covariates that differ between them. When the only replication is a split of one library, report the description and stop before a test.

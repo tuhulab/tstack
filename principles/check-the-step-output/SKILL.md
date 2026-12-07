@@ -5,7 +5,7 @@ description: Apply when a step writes a table that a later step or a report will
 
 # Check the table at the step boundary
 
-When a step writes `results/<step>/tables/`, a test reads that file and asserts its invariants. The number of rows matches the sample sheet, or the gene count matches the input. The sample id or gene id is unique. Key columns have no missing values. A count the report or the next step will quote is computed from that file inside the test. The cutoff in the assertion is the cutoff in `config/params.yaml`. An expected count typed into the test is only for the fixture, whose size the test itself built.
+When a step writes `results/<step>/tables/`, an automated check reads that file and asserts its invariants. The number of rows matches the sample sheet, or the gene count matches the input. Sample ids and gene ids are unique and aligned with the metadata. Key columns have no missing or non-finite values (`NA`, `NaN`, `Inf`). A count the report or the next step will quote is computed from that file inside the check. The cutoff in the assertion is the cutoff in `config/params.yaml`. An expected count typed into a test is only for the fixture, whose size the test itself built.
 
 ## When to apply
 

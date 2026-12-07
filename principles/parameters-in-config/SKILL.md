@@ -17,4 +17,4 @@ A cutoff inside a script changes the analysis in the same diff as the logic, so 
 
 ## Example
 
-`config/params.yaml` sets the adjusted-p cutoff, the absolute fold cutoff, and `samplesheet: metadata/samplesheet.csv`. `config/local.yaml` sets `raw_data` to the directory on this machine and is listed in `.gitignore`. `scripts/02_de.R` reads both and writes `results/02_de/`. The manifest's `config_sha256` is the hash of those two files. To move the fold cutoff, edit `params.yaml` and rerun.
+`config/params.yaml` sets the adjusted-p cutoff, the absolute fold cutoff, and `samplesheet: metadata/samplesheet.csv`. `config/local.yaml` sets `raw_data` to the directory on this machine and is listed in `.gitignore`. `scripts/02_de.R` reads both and writes `results/02_de/`. The manifest's `config_sha256` is the hash of `config/params.yaml` (not `config/local.yaml`, which varies across machines; raw input identity is already recorded in input checksums). To move the fold cutoff, edit `params.yaml` and rerun.

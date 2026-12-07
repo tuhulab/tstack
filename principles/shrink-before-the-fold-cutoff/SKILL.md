@@ -13,8 +13,8 @@ When a results table is filtered on adjusted p together with `|log2FoldChange|`,
 
 ## Why
 
-The maximum-likelihood log fold change of a low-count gene is large because the count is noisy. Gating on it fills the "large effect" list with genes the model does not estimate well. apeglm pulls those estimates toward zero and leaves the large, well-measured effects. The adjusted p from the shrunken fit is the one that matches the column you gate on. The gate itself is a relevance filter on top of the FDR, so say so. A down filter written as "less than the positive cutoff" keeps genes that did not go down.
+The maximum-likelihood log fold change of a low-count gene is large because the count is noisy. Gating on it fills the "large effect" list with genes the model does not estimate well. apeglm pulls those estimates toward zero and leaves the large, well-measured effects. Keep the FDR test matched to the same contrast (or test the fold threshold directly with `lfcThreshold` in DESeq2 or `treat()` in limma) and describe any post-hoc fold gate as a relevance filter on top of the FDR. A down filter written as "less than the positive cutoff" keeps genes that did not go down.
 
 ## Example
 
-`lfcShrink(dds, coef = "condition_treated_vs_control", type = "apeglm")`, then keep genes with adjusted p under the FDR cutoff and shrunken `|log2FoldChange|` above the pre-set bar. Build the down list with `< -cutoff` on that same column. Pass `type` explicitly so the shrinkage method does not follow whatever default the installed package uses.
+In DESeq2, run `lfcShrink(dds, coef = "condition_treated_vs_control", type = "apeglm")`, then keep genes with adjusted p under the FDR cutoff and shrunken `|log2FoldChange|` above the pre-set bar (or pass `lfcThreshold` / `svalue = TRUE` to test against the threshold directly; in limma, prefer `treat()`). Build the down list with `< -cutoff` on that same column. Pass `type` explicitly so the shrinkage method does not follow whatever default the installed package uses.
