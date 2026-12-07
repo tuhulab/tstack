@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tstack",
+  "displayName": "tstack",
+  "version": "0.1.0",
+  "description": "Bioinformatics analysis and project craft as agent skills: statistical principles, reproducible playbooks, and verification gates.",
+  "author": {
+    "name": "Tu Hu",
+    "url": "https://github.com/tuhulab"
+  },
+  "homepage": "https://github.com/tuhulab/tstack",
+  "repository": "https://github.com/tuhulab/tstack",
+  "license": "MIT",
+  "keywords": [
+    "tstack",
+    "tstack-mode",
+    "bioinformatics",
+    "reproducibility",
+    "principles",
+    "playbooks",
+    "agent-skills"
+  ],
+  "suggestedPrompts": [
+    "Use tstack-mode to scaffold a new reproducible bioinformatics project",
+    "Run tstack-self-check on this analysis repository and report compliance gaps",
+    "Audit this analysis repo and report for statistical and reproducibility defects"
+  ]
+}

@@ -18,6 +18,7 @@ Match the task to a playbook first:
 | Build or update a Quarto report, manuscript tables, or slide deck | `playbooks/evidence-to-report/SKILL.md` |
 | Review or critique an existing repo, notebook, or deck (read-only) | `playbooks/audit-analysis/SKILL.md` |
 | Check project compliance against all tstack rules | `self-check/SKILL.md` |
+| Capture durable lessons from a finished session | `reflect/SKILL.md` |
 | General analysis step (QC, DE, enrichment, spatial, modeling) | Follow Steps 2–4 below directly |
 
 **Companion delegation (do not reinvent the wheel):**
@@ -48,4 +49,4 @@ Never declare an analysis task complete on exit code 0 or a clean compile alone.
 - **Report or figure built:** numbers come from `results/<step>/`, claims match `claim_support.csv`, output sits in a dated `reports/YYYY-MM-DD/` directory, and the rendered file was visually inspected (`inspect-the-rendered-artifact`).
 - **HPC job finished:** outputs verified on persistent storage and idle interactive allocations stopped.
 
-When a session uncovers a new recurring scientific or craft pitfall not yet covered by `tstack`, suggest drafting a new `principles/<kebab-slug>/SKILL.md` before closing.
+When a session uncovers a new recurring scientific or craft pitfall not yet covered by `tstack`, run `reflect/SKILL.md` to distill it into a candidate skill edit.

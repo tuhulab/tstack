@@ -35,3 +35,7 @@ Generalize. The `SKILL.md` has no client names, organisation names, project name
 - **Evidence.** Permalinks (commit SHA, with `#L` line ranges) to relevant files in Tu's repos, or published references that back the rule.
 - **Why it matters scientifically.**
 - **Counter-example,** if one exists: a place in the seeds where the lesson was broken, and what that cost or risked.
+
+## Packaging check
+
+After adding or editing any skill, run `python3 scripts/sync_harness.py` (or `make sync`) to update the generated `skills/` directory, and commit the result. CI runs `python3 scripts/sync_harness.py --check` and fails if `skills/` is out of date.

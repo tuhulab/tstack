@@ -8,7 +8,29 @@ tstack is a private skill pack that teaches a coding agent how Tu Hu does bioinf
 - `principles/<kebab-slug>/SKILL.md` — one lesson. Frontmatter `name`, and a `description` that starts with "Apply when". Body is one short rule, when to apply it, why, and an example.
 - `playbooks/<slug>/SKILL.md` — one whole job, from the inputs to an artifact a reader can check.
 - `self-check/SKILL.md` — read-only project compliance audit against all active principles.
+- `reflect/SKILL.md` — mines a finished session for durable lessons and proposes edits or new skills.
+- `skills/` — generated flat Agent Skills tree (`tstack-*` namespaced to avoid collisions with `pstack` and other packs), kept in sync by `python3 scripts/sync_harness.py`.
+- `plugin.json`, `.cursor-plugin/plugin.json`, `.claude-plugin/plugin.json` — portable Agent Plugin manifests.
 - `CONTRIBUTING.md` — the bar a lesson has to clear.
+
+## Install & packaging
+
+After editing any source skill under `principles/`, `playbooks/`, `tstack-mode/`, `self-check/`, or `reflect/`, regenerate the flat `skills/` tree and verify:
+
+```bash
+make sync
+make check
+```
+
+Local installation into common harnesses:
+
+```bash
+make install-antigravity   # symlinks this repo to ~/.gemini/config/plugins/tstack
+make install-cursor        # symlinks skills/* into ~/.cursor/skills/
+make install-claude        # symlinks skills/* into ~/.claude/skills/
+```
+
+The repository also ships standard `plugin.json`, `.cursor-plugin/plugin.json`, and `.claude-plugin/plugin.json` manifests for plugin loaders that consume a Git repo directly.
 
 ## Companion skill packs
 
