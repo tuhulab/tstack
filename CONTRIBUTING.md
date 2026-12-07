@@ -20,12 +20,9 @@ A playbook is the same voice, longer only because the job has steps. Each step i
 
 ## The bar
 
-A pattern becomes a principle only if both are true:
+A pattern becomes a principle only if it holds up scientifically. Doing it often is not enough.
 
-1. It shows up in at least two of Tu's analysis repos.
-2. It holds up scientifically. Doing it often is not enough.
-
-Do not copy a habit because Tu did it. If the habit is weak or wrong and it recurs, write an "avoid" lesson and name the failure mode.
+Do not copy a habit because Tu did it. If a habit is weak or wrong, write an "avoid" lesson and name the failure mode.
 
 A repo that belongs to a collaborator is not evidence. Say so and leave it out.
 
@@ -35,6 +32,6 @@ Generalize. The `SKILL.md` has no client names, organisation names, project name
 
 ## Pull request description
 
-- **Evidence.** Permalinks (commit SHA, with `#L` line ranges) to the exact files and lines in at least two seed repos.
+- **Evidence.** Permalinks (commit SHA, with `#L` line ranges) to relevant files in Tu's repos, or published references that back the rule.
 - **Why it matters scientifically.**
 - **Counter-example,** if one exists: a place in the seeds where the lesson was broken, and what that cost or risked.
