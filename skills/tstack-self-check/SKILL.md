@@ -25,6 +25,8 @@ Audit the current repository against every principle in `tstack/principles/` and
 
 **Statistical and data rigor**
 - `keep-raw-counts`: raw unnormalized counts are preserved in an explicit slot and passed to count-based models and pseudobulk.
+- `stay-sparse-at-scale`: large single-cell or high-resolution spatial matrices stay sparse (no `.toarray()` / `as.matrix()` on full objects; sparse reductions use float64 accumulators).
+- `qc-thresholds-from-the-data`: QC bounds derive per sample from the data (knee, MAD, or negative-probe LOQ), flags are annotated in place before subsetting, and differential attrition across conditions is checked.
 - `validate-the-join`: sample-matrix column alignment is asserted (`identical`), join cardinality is checked, and gene-ID mapping losses/duplicates are logged.
 - `check-confounding-before-modeling`: `batch × condition` cross-tabs and PCA/MDS checks precede DE; batch sits in the design matrix rather than adjusting counts upstream; complete confounding is flagged.
 - `test-the-biological-unit`: model rows match the independently assigned experimental unit (paired blocking, `duplicateCorrelation`, or raw-count pseudobulk); reported $n$ matches design $n$.

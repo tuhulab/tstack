@@ -15,6 +15,8 @@ Match the task to a playbook first:
 |---|---|
 | Start a new analysis repo or reorganize an existing one | `playbooks/new-project/SKILL.md` |
 | Run heavy jobs, workflows, or transfers on HPC / cloud | `playbooks/hpc-run/SKILL.md` |
+| Analyze 10x Visium HD spatial transcriptomics data | `playbooks/spatial-visium-hd/SKILL.md` |
+| Analyze NanoString GeoMx DSP spatial data | `playbooks/spatial-geomx/SKILL.md` |
 | Build or update a Quarto report, manuscript tables, or slide deck | `playbooks/evidence-to-report/SKILL.md` |
 | Review or critique an existing repo, notebook, or deck (read-only) | `playbooks/audit-analysis/SKILL.md` |
 | Check project compliance against all tstack rules | `self-check/SKILL.md` |
@@ -36,7 +38,7 @@ Before touching models or heavy compute:
 ## 3. Apply principles as active invariants
 
 Load and enforce every principle relevant to the current step:
-- **Setup & data:** `project-layout`, `lock-the-environment`, `raw-outside-freeze-deliverables`, `parameters-in-config`, `keep-raw-counts`, `validate-the-join`
+- **Setup & data:** `project-layout`, `lock-the-environment`, `raw-outside-freeze-deliverables`, `parameters-in-config`, `keep-raw-counts`, `stay-sparse-at-scale`, `validate-the-join`, `qc-thresholds-from-the-data`
 - **Modeling & inference:** `check-confounding-before-modeling`, `test-the-biological-unit`, `shrink-before-the-fold-cutoff`
 - **Testing & step boundaries:** `tests-on-a-fixture`, `check-the-step-output`
 - **Reporting & delivery:** `numbers-from-the-script`, `claim-register`, `inspect-the-rendered-artifact`
