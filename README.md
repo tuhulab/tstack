@@ -8,3 +8,11 @@ tstack is a private skill pack that teaches a coding agent how Tu Hu does bioinf
 - `playbooks/<slug>/SKILL.md` — one whole job, from the inputs to an artifact a reader can check.
 - `self-check/` — placeholder. The self-check skill comes once lessons exist.
 - `CONTRIBUTING.md` — the bar a lesson has to clear.
+
+## Companion skill packs
+
+tstack stays thin on purpose and pairs with external packs instead of repeating them:
+
+- **Software engineering:** `pstack` (Lauren Tan) for general coding, debugging, refactoring, and PR discipline.
+- **Python tool and database references:** `K-Dense-AI/scientific-agent-skills` for package APIs, assay recipes, and database queries (`scanpy`, `pydeseq2`, `bulk-rnaseq`, `pathway-enrichment`, `nextflow`, etc.). tstack sits above them as decision rules, R/Bioconductor/Quarto workflows, and verification gates.
+- **Cluster infrastructure:** pair `playbooks/hpc-run/SKILL.md` with any local, site-specific HPC or data-transfer skill installed for your cluster.
