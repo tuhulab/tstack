@@ -4,9 +4,10 @@ tstack is a private skill pack that teaches a coding agent how Tu Hu does bioinf
 
 ## Layout
 
+- `tstack-mode/SKILL.md` — entry-point router that matches a job to a playbook, loads relevant principles, delegates tool/cluster mechanics to companion skills, and enforces verification gates.
 - `principles/<kebab-slug>/SKILL.md` — one lesson. Frontmatter `name`, and a `description` that starts with "Apply when". Body is one short rule, when to apply it, why, and an example.
 - `playbooks/<slug>/SKILL.md` — one whole job, from the inputs to an artifact a reader can check.
-- `self-check/` — placeholder. The self-check skill comes once lessons exist.
+- `self-check/SKILL.md` — read-only project compliance audit against all active principles.
 - `CONTRIBUTING.md` — the bar a lesson has to clear.
 
 ## Companion skill packs
