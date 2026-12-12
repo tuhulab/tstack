@@ -1,27 +1,44 @@
-# 🧬 tstack
+![tstack — bioinformatics craft for coding agents](assets/banner.jpg)
 
-**Bioinformatics analysis and project craft for coding agents — inspired by [`pstack`](https://github.com/cursor/plugins/tree/main/pstack).**
+**Opinionated bioinformatics craft for coding agents.**
 
-```bash
-git clone https://github.com/tuhulab/tstack.git && cd tstack
-make install-antigravity   # or: make install-cursor | make install-claude
+Coding agents already know how to write code, yet still struggle with bioinformatics analysis — treating exit code `0` as done. `tstack` is a field guide your agent actually enforces: checking study design, verifying every reported number, and structuring projects for biomedical research. Works with Antigravity, Cursor, and Claude Code.
+
+## Try it
+
+Tell your agent:
+
+```text
+Install tstack from https://github.com/tuhulab/tstack
 ```
 
-**Start with three commands:**
-- 🧭 **`/tstack-mode`** — routes to a playbook, enforces design preflight, gates "done" on verification
-- ✅ **`/tstack-self-check`** — read-only compliance scorecard across all 16 principles
-- 🔁 **`/tstack-reflect`** — mines a finished session into durable skill updates
+Then run [`/tstack-mode`](tstack-mode/SKILL.md):
 
-**Playbooks:**
-[`new-project`](playbooks/new-project/SKILL.md) &nbsp;·&nbsp; [`hpc-run`](playbooks/hpc-run/SKILL.md) &nbsp;·&nbsp; [`spatial-visium-hd`](playbooks/spatial-visium-hd/SKILL.md) &nbsp;·&nbsp; [`spatial-geomx`](playbooks/spatial-geomx/SKILL.md) &nbsp;·&nbsp; [`evidence-to-report`](playbooks/evidence-to-report/SKILL.md) &nbsp;·&nbsp; [`audit-analysis`](playbooks/audit-analysis/SKILL.md)
+```text
+/tstack-mode [describe your analysis task]
+```
 
-**16 principles** (`principles/`):
+Also: [`/tstack-self-check`](self-check/SKILL.md) (read-only audit) · [`/tstack-reflect`](reflect/SKILL.md) (capture session lessons).
+
+<sub>Or via CLI: `npx skills add tuhulab/tstack` · local clone: `make install-antigravity` · `make install-cursor` · `make install-claude`.</sub>
+
+## The guide
+
+Every file works standalone as a concise reference and loads directly as an agent skill.
+
+**6 playbooks** (`playbooks/`) — end-to-end workflows from inputs to verified deliverables:
+[`new-project`](playbooks/new-project/SKILL.md) · [`hpc-run`](playbooks/hpc-run/SKILL.md) · [`spatial-visium-hd`](playbooks/spatial-visium-hd/SKILL.md) · [`spatial-geomx`](playbooks/spatial-geomx/SKILL.md) · [`evidence-to-report`](playbooks/evidence-to-report/SKILL.md) · [`audit-analysis`](playbooks/audit-analysis/SKILL.md)
+
+**16 principles** (`principles/`) — one decision rule per file, enforced as invariants:
 - **Craft:** [`project-layout`](principles/project-layout/SKILL.md) · [`lock-the-environment`](principles/lock-the-environment/SKILL.md) · [`raw-outside-freeze-deliverables`](principles/raw-outside-freeze-deliverables/SKILL.md) · [`parameters-in-config`](principles/parameters-in-config/SKILL.md) · [`tests-on-a-fixture`](principles/tests-on-a-fixture/SKILL.md) · [`check-the-step-output`](principles/check-the-step-output/SKILL.md) · [`stay-sparse-at-scale`](principles/stay-sparse-at-scale/SKILL.md)
 - **Stats:** [`keep-raw-counts`](principles/keep-raw-counts/SKILL.md) · [`qc-thresholds-from-the-data`](principles/qc-thresholds-from-the-data/SKILL.md) · [`validate-the-join`](principles/validate-the-join/SKILL.md) · [`check-confounding-before-modeling`](principles/check-confounding-before-modeling/SKILL.md) · [`test-the-biological-unit`](principles/test-the-biological-unit/SKILL.md) · [`shrink-before-the-fold-cutoff`](principles/shrink-before-the-fold-cutoff/SKILL.md)
 - **Report:** [`numbers-from-the-script`](principles/numbers-from-the-script/SKILL.md) · [`claim-register`](principles/claim-register/SKILL.md) · [`inspect-the-rendered-artifact`](principles/inspect-the-rendered-artifact/SKILL.md)
 
-**Pairs with** (not repeated here): [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) (software craft) · [`scientific-agent-skills`](https://github.com/K-Dense-AI/scientific-agent-skills) (Python APIs & DBs) · your local site HPC skill.
+## Stack & contributing
 
-**Editing skills?** Edit `principles/`, `playbooks/`, `tstack-mode/`, `self-check/`, or `reflect/`, then run `make sync && make check` to update the portable `skills/` tree (`plugin.json` + `.cursor-plugin/` + `.claude-plugin/`). See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Pairs with** (not repeated here): [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) (software craft) · [`scientific-agent-skills`](https://github.com/K-Dense-AI/scientific-agent-skills) (Python APIs & DBs) · your local HPC skill.
+- **Edit or contribute:** edit source files in `principles/`, `playbooks/`, `tstack-mode/`, `self-check/`, or `reflect/`, then run `make sync && make check` to update `skills/`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-<sub>Built by [@tuhulab](https://github.com/tuhulab) · 25 skills · Agent Skills & Agent Plugins ready.</sub>
+---
+
+<sub>Built by [@tuhulab](https://github.com/tuhulab) · Inspired by [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) ([@poteto](https://github.com/poteto)) · 25 skills · Agent Skills & Agent Plugins ready · MIT</sub>
