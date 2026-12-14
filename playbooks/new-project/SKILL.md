@@ -11,11 +11,11 @@ Create a minimal, reproducible project skeleton that enforces `project-layout`, 
 
 ### 1. Scaffold the required tree
 Create the required structure from `project-layout`:
-- `README.md` (what this analysis answers, expected inputs, and the exact command that reruns it)
+- `README.md`, following the README section of `project-layout`
 - `.gitignore` (ignore `data/raw/`, `config/local.yaml`, `logs/`, `scratch/`, caches, and OS noise)
 - `config/params.yaml` (committed analysis parameters, thresholds, `samplesheet: metadata/samplesheet.csv`)
 - `config/local.yaml.example` (committed template showing machine-specific keys such as `raw_data: /path/to/readonly/raw`)
-- `metadata/samplesheet.csv` and `metadata/data_dictionary.csv`
+- `metadata/samplesheet.csv` and `metadata/data_dictionary.csv`, unless the README section of `project-layout` omits `metadata/`
 - `data/raw/` (empty directory or symlink target; never copy raw files into git)
 - `scripts/` (numbered steps, e.g., `01_qc.R` or `01_qc.py`, plus an optional runner `00_run_all.*` that enforces step order)
 - `results/` (fixed per-step paths: `results/<step>/{figures,tables,run_manifest.yaml}`)
@@ -53,4 +53,4 @@ Verify `.gitignore` excludes raw data, `config/local.yaml`, and caches, then mak
 - `git status` is clean and no raw data or local machine paths are tracked.
 - The environment restores cleanly from the committed lockfile (`renv::restore()` or `uv sync`).
 - `tests/` passes without access to `data/raw/`.
-- `README.md` names the exact rerun command.
+- `README.md` follows the README section of `project-layout`.
