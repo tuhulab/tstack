@@ -1,6 +1,6 @@
 ---
 name: tstack-principle-project-layout
-description: Apply when a project is started, or a file is about to be saved somewhere new.
+description: Apply when a project is started, a file is about to be saved somewhere new, or README.md is written or edited.
 ---
 
 # Use this layout in every project
@@ -10,7 +10,7 @@ One tree, the same names every time. Working results use a fixed path and may be
 ## Tree
 
 ```
-├── README.md                      # what this analysis is, and the command that reruns it
+├── README.md                      # code-availability note; see the README section
 ├── .gitignore                     # raw targets, scratch, logs, caches
 ├── Makefile                       # optional: one target per step, at the fixed paths below
 ├── CITATION.cff                   # optional
@@ -52,9 +52,26 @@ One tree, the same names every time. Working results use a fixed path and may be
 
 `renv.lock` and `uv.lock` sit at the repository root, where those tools read them. `env/` holds a container file or a conda file when the project uses one.
 
+## README
+
+A README for an analysis repository is a code-availability note. It has four parts and nothing else.
+
+1. One or two sentences on what the analysis is. Name the paper and give the DOI only when they exist.
+2. Where the inputs come from. For a restricted deposit, say how to request access, the filenames, and the directory the scripts read. If the record is not public yet, say so and leave the URL blank. Omit `metadata/` when the sample sheet is part of that deposit. Point only at files that are in the repository.
+3. The environment restore command and the one command that reruns the analysis. Settings stay in `config/params.yaml`. Point at `INSTALLATION.md` only when install is not the restore command.
+4. A footer, after a horizontal rule, in small print:
+
+```
+<sub>[@owner](https://github.com/owner) · Contributed by [@contributor](https://github.com/contributor) · Structured with [`tstack`](https://github.com/tuhulab/tstack) · [MIT](LICENSE)</sub>
+```
+
+Drop the contributor clause when the owner is the only author. Use the GitHub handle when the account has no display name. Link the license file that is actually committed.
+
+Step tables, model formulas, thresholds, and cohort rules stay in `config/params.yaml` and the scripts.
+
 ## Required
 
-`README.md`, `.gitignore`, `config/`, `metadata/`, `data/raw/`, `scripts/` with numbered steps, `results/<step>/` (`figures/`, `tables/`, `run_manifest.yaml`), and the lockfile for the language in use. Add `reports/YYYY-MM-DD/` when a report leaves the project. Add `frozen/vN/` when a weights file, a model, or a table is cited or released.
+`README.md`, `.gitignore`, `config/`, `metadata/` (omit when the README section says so), `data/raw/`, `scripts/` with numbered steps, `results/<step>/` (`figures/`, `tables/`, `run_manifest.yaml`), and the lockfile for the language in use. Add `reports/YYYY-MM-DD/` when a report leaves the project. Add `frozen/vN/` when a weights file, a model, or a table is cited or released.
 
 ## Optional
 
@@ -66,7 +83,7 @@ Lowercase. Snake_case for files and step directories (`01_qc`, `run_manifest.yam
 
 ## When to apply
 
-When creating a project, and when adding a script, a table, a figure, or a report to one that already exists.
+When creating a project, when adding a script, a table, a figure, or a report to one that already exists, and when writing or editing `README.md`.
 
 ## Why
 
