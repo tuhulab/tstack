@@ -2,8 +2,8 @@
 
 One lesson per pull request. A lesson is one file:
 
-- `principles/<kebab-slug>/SKILL.md` for a single rule
-- `playbooks/<slug>/SKILL.md` for a whole job
+- `guide/principles/<kebab-slug>/SKILL.md` for a single rule
+- `guide/playbooks/<slug>/SKILL.md` for a whole job
 
 ## Shape
 

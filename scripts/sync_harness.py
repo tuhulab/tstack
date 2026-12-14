@@ -16,12 +16,13 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+GUIDE = ROOT / "guide"
 SKILLS_OUT = ROOT / "skills"
 
 META_SKILLS: list[tuple[pathlib.Path, str]] = [
-    (ROOT / "tstack-mode" / "SKILL.md", "tstack-mode"),
-    (ROOT / "self-check" / "SKILL.md", "tstack-self-check"),
-    (ROOT / "reflect" / "SKILL.md", "tstack-reflect"),
+    (GUIDE / "tstack-mode" / "SKILL.md", "tstack-mode"),
+    (GUIDE / "self-check" / "SKILL.md", "tstack-self-check"),
+    (GUIDE / "reflect" / "SKILL.md", "tstack-reflect"),
 ]
 
 MANIFESTS = [
@@ -40,9 +41,9 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 def collect_sources() -> list[tuple[pathlib.Path, str]]:
     sources: list[tuple[pathlib.Path, str]] = list(META_SKILLS)
-    for path in sorted((ROOT / "principles").glob("*/SKILL.md")):
+    for path in sorted((GUIDE / "principles").glob("*/SKILL.md")):
         sources.append((path, f"tstack-principle-{path.parent.name}"))
-    for path in sorted((ROOT / "playbooks").glob("*/SKILL.md")):
+    for path in sorted((GUIDE / "playbooks").glob("*/SKILL.md")):
         sources.append((path, f"tstack-playbook-{path.parent.name}"))
     return sources
 
@@ -99,24 +100,26 @@ def validate_sources(sources: list[tuple[pathlib.Path, str]]) -> list[str]:
     if leak:
         errors.append(f"README.md: contains forbidden private/org term {leak.group(0)!r}")
 
-    principle_slugs = sorted(p.parent.name for p in (ROOT / "principles").glob("*/SKILL.md"))
-    for checker in [ROOT / "self-check" / "SKILL.md", ROOT / "tstack-mode" / "SKILL.md"]:
+    principle_slugs = sorted(p.parent.name for p in (GUIDE / "principles").glob("*/SKILL.md"))
+    for checker in [GUIDE / "self-check" / "SKILL.md", GUIDE / "tstack-mode" / "SKILL.md"]:
         checker_text = checker.read_text(encoding="utf-8")
         for slug in principle_slugs:
             if f"`{slug}`" not in checker_text:
                 errors.append(f"{checker.relative_to(ROOT)}: missing principle `{slug}`")
 
-    playbook_slugs = sorted(p.parent.name for p in (ROOT / "playbooks").glob("*/SKILL.md"))
-    mode_text = (ROOT / "tstack-mode" / "SKILL.md").read_text(encoding="utf-8")
+    playbook_slugs = sorted(p.parent.name for p in (GUIDE / "playbooks").glob("*/SKILL.md"))
+    mode_text = (GUIDE / "tstack-mode" / "SKILL.md").read_text(encoding="utf-8")
     for slug in playbook_slugs:
-        if f"playbooks/{slug}/SKILL.md" not in mode_text:
-            errors.append(f"tstack-mode/SKILL.md: missing playbook playbooks/{slug}/SKILL.md")
+        if f"guide/playbooks/{slug}/SKILL.md" not in mode_text:
+            errors.append(
+                f"guide/tstack-mode/SKILL.md: missing playbook guide/playbooks/{slug}/SKILL.md"
+            )
     for meta_path, _ in META_SKILLS:
         if meta_path.parent.name == "tstack-mode":
             continue
         rel_meta = meta_path.relative_to(ROOT).as_posix()
         if rel_meta not in mode_text:
-            errors.append(f"tstack-mode/SKILL.md: missing meta skill {rel_meta}")
+            errors.append(f"guide/tstack-mode/SKILL.md: missing meta skill {rel_meta}")
 
     manifest_versions: dict[str, tuple[str, str]] = {}
     for mp in MANIFESTS:

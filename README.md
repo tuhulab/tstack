@@ -1,4 +1,4 @@
-![tstack — bioinformatics craft for coding agents](assets/banner.jpg)
+![tstack — bioinformatics craft for coding agents](guide/assets/banner.jpg)
 
 **Opinionated bioinformatics craft for coding agents.**
 
@@ -12,13 +12,13 @@ Tell your agent:
 Install tstack from https://github.com/tuhulab/tstack
 ```
 
-Then run [`/tstack-mode`](tstack-mode/SKILL.md):
+Then run [`/tstack-mode`](guide/tstack-mode/SKILL.md):
 
 ```text
 /tstack-mode [describe your analysis task]
 ```
 
-Also: [`/tstack-self-check`](self-check/SKILL.md) (read-only audit) · [`/tstack-reflect`](reflect/SKILL.md) (capture session lessons).
+Also: [`/tstack-self-check`](guide/self-check/SKILL.md) (read-only audit) · [`/tstack-reflect`](guide/reflect/SKILL.md) (capture session lessons).
 
 <sub>Or via CLI: `npx skills add tuhulab/tstack` · local clone: `make install-antigravity` · `make install-cursor` · `make install-claude`.</sub>
 
@@ -26,18 +26,18 @@ Also: [`/tstack-self-check`](self-check/SKILL.md) (read-only audit) · [`/tstack
 
 Every file works standalone as a concise reference and loads directly as an agent skill.
 
-**8 playbooks** (`playbooks/`) — end-to-end workflows from inputs to verified deliverables:
-[`new-project`](playbooks/new-project/SKILL.md) · [`hpc-run`](playbooks/hpc-run/SKILL.md) · [`spatial-visium-hd`](playbooks/spatial-visium-hd/SKILL.md) · [`spatial-geomx`](playbooks/spatial-geomx/SKILL.md) · [`trajectory-analysis`](playbooks/trajectory-analysis/SKILL.md) · [`evidence-to-report`](playbooks/evidence-to-report/SKILL.md) · [`slide-deck`](playbooks/slide-deck/SKILL.md) · [`audit-analysis`](playbooks/audit-analysis/SKILL.md)
+**8 playbooks** (`guide/playbooks/`) — end-to-end workflows from inputs to verified deliverables:
+[`new-project`](guide/playbooks/new-project/SKILL.md) · [`hpc-run`](guide/playbooks/hpc-run/SKILL.md) · [`spatial-visium-hd`](guide/playbooks/spatial-visium-hd/SKILL.md) · [`spatial-geomx`](guide/playbooks/spatial-geomx/SKILL.md) · [`trajectory-analysis`](guide/playbooks/trajectory-analysis/SKILL.md) · [`evidence-to-report`](guide/playbooks/evidence-to-report/SKILL.md) · [`slide-deck`](guide/playbooks/slide-deck/SKILL.md) · [`audit-analysis`](guide/playbooks/audit-analysis/SKILL.md)
 
-**16 principles** (`principles/`) — one decision rule per file, enforced as invariants:
-- **Craft:** [`project-layout`](principles/project-layout/SKILL.md) · [`lock-the-environment`](principles/lock-the-environment/SKILL.md) · [`raw-outside-freeze-deliverables`](principles/raw-outside-freeze-deliverables/SKILL.md) · [`parameters-in-config`](principles/parameters-in-config/SKILL.md) · [`tests-on-a-fixture`](principles/tests-on-a-fixture/SKILL.md) · [`check-the-step-output`](principles/check-the-step-output/SKILL.md) · [`stay-sparse-at-scale`](principles/stay-sparse-at-scale/SKILL.md)
-- **Stats:** [`keep-raw-counts`](principles/keep-raw-counts/SKILL.md) · [`qc-thresholds-from-the-data`](principles/qc-thresholds-from-the-data/SKILL.md) · [`validate-the-join`](principles/validate-the-join/SKILL.md) · [`check-confounding-before-modeling`](principles/check-confounding-before-modeling/SKILL.md) · [`test-the-biological-unit`](principles/test-the-biological-unit/SKILL.md) · [`shrink-before-the-fold-cutoff`](principles/shrink-before-the-fold-cutoff/SKILL.md)
-- **Report:** [`numbers-from-the-script`](principles/numbers-from-the-script/SKILL.md) · [`claim-register`](principles/claim-register/SKILL.md) · [`inspect-the-rendered-artifact`](principles/inspect-the-rendered-artifact/SKILL.md)
+**16 principles** (`guide/principles/`) — one decision rule per file, enforced as invariants:
+- **Craft:** [`project-layout`](guide/principles/project-layout/SKILL.md) · [`lock-the-environment`](guide/principles/lock-the-environment/SKILL.md) · [`raw-outside-freeze-deliverables`](guide/principles/raw-outside-freeze-deliverables/SKILL.md) · [`parameters-in-config`](guide/principles/parameters-in-config/SKILL.md) · [`tests-on-a-fixture`](guide/principles/tests-on-a-fixture/SKILL.md) · [`check-the-step-output`](guide/principles/check-the-step-output/SKILL.md) · [`stay-sparse-at-scale`](guide/principles/stay-sparse-at-scale/SKILL.md)
+- **Stats:** [`keep-raw-counts`](guide/principles/keep-raw-counts/SKILL.md) · [`qc-thresholds-from-the-data`](guide/principles/qc-thresholds-from-the-data/SKILL.md) · [`validate-the-join`](guide/principles/validate-the-join/SKILL.md) · [`check-confounding-before-modeling`](guide/principles/check-confounding-before-modeling/SKILL.md) · [`test-the-biological-unit`](guide/principles/test-the-biological-unit/SKILL.md) · [`shrink-before-the-fold-cutoff`](guide/principles/shrink-before-the-fold-cutoff/SKILL.md)
+- **Report:** [`numbers-from-the-script`](guide/principles/numbers-from-the-script/SKILL.md) · [`claim-register`](guide/principles/claim-register/SKILL.md) · [`inspect-the-rendered-artifact`](guide/principles/inspect-the-rendered-artifact/SKILL.md)
 
 ## Stack & contributing
 
 - **Pairs with** (not repeated here): [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) (software craft) · [`scientific-agent-skills`](https://github.com/K-Dense-AI/scientific-agent-skills) (Python APIs & DBs) · your local HPC skill.
-- **Edit or contribute:** edit source files in `principles/`, `playbooks/`, `tstack-mode/`, `self-check/`, or `reflect/`, then run `make sync && make check` to update `skills/`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Edit or contribute:** edit source files in `guide/principles/`, `guide/playbooks/`, `guide/tstack-mode/`, `guide/self-check/`, or `guide/reflect/`, then run `make sync && make check` to update `skills/`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 

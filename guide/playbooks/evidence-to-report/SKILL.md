@@ -28,7 +28,7 @@ Reports and decks are render-only consumers of `results/<step>/`. Never recomput
 - Every gene, pathway, or sample argued in prose must be labeled and findable in its companion figure.
 - Use a colorblind-safe palette (e.g., Okabe–Ito) whenever color encodes meaning.
 - State the exact thresholds, biological $n$ per group, and column/scale definitions in every figure caption; format extreme p-values as `p < 1e-4` (never `p = 0.000`).
-- For slide decks, pair with `playbooks/slide-deck/SKILL.md` for Beamer layout, aspect-ratio sizing, methods-section slide register, and mechanical `--check` overflow gating.
+- For slide decks, pair with `guide/playbooks/slide-deck/SKILL.md` for Beamer layout, aspect-ratio sizing, methods-section slide register, and mechanical `--check` overflow gating.
 
 ### 5. Write to a dated deliverable directory
 - Apply `raw-outside-freeze-deliverables`: render into a new `reports/YYYY-MM-DD/` directory and refuse to overwrite an existing dated deliverable.

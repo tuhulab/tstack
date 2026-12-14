@@ -30,8 +30,8 @@ Keep a candidate lesson only if **all** of the following hold:
 ### 3. Route each surviving finding
 Choose the smallest target:
 - **Skill failed to fire:** tighten the `"Apply when ..."` `description` of the existing skill.
-- **Missing edge case or counter-example:** propose a surgical edit to the existing `principles/<slug>/SKILL.md` or `playbooks/<slug>/SKILL.md`.
-- **Distinct new decision rule:** propose a new `principles/<kebab-slug>/SKILL.md` (or `playbooks/<slug>/SKILL.md` for a multi-step job), checking that it does not duplicate `pstack` or `K-Dense-AI/scientific-agent-skills`.
+- **Missing edge case or counter-example:** propose a surgical edit to the existing `guide/principles/<slug>/SKILL.md` or `guide/playbooks/<slug>/SKILL.md`.
+- **Distinct new decision rule:** propose a new `guide/principles/<kebab-slug>/SKILL.md` (or `guide/playbooks/<slug>/SKILL.md` for a multi-step job), checking that it does not duplicate `pstack` or `K-Dense-AI/scientific-agent-skills`.
 
 ### 4. Present proposals and wait for approval
 Output three short sections before touching any file:

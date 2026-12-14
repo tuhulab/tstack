@@ -5,13 +5,13 @@ description: Apply when verifying whether a bioinformatics project complies with
 
 # Self-check a project against tstack
 
-Audit the current repository against every principle in `tstack/principles/` and return a concise, evidence-backed pass/fail table. Read-only by default: report concrete gaps with file paths and line numbers, and apply fixes only when the user asks.
+Audit the current repository against every principle in `tstack/guide/principles/` and return a concise, evidence-backed pass/fail table. Read-only by default: report concrete gaps with file paths and line numbers, and apply fixes only when the user asks.
 
 ## Steps
 
 ### 1. Inventory the project and active principles
 - Inspect the repository tree, `README.md`, `.gitignore`, `config/`, `metadata/`, `scripts/`, `results/`, `reports/`, `frozen/`, `tests/`, and lockfiles (`renv.lock`, `uv.lock`, `env/`).
-- Check every principle under `principles/*/SKILL.md` (so newly added principles are always included).
+- Check every principle under `guide/principles/*/SKILL.md` (so newly added principles are always included).
 
 ### 2. Evaluate each category with concrete evidence
 
@@ -47,5 +47,5 @@ End with the top 3 highest-impact fixes ordered by scientific risk first (statis
 
 ## Done when
 
-- Every principle in `principles/*/SKILL.md` has an explicit status backed by inspected files (no guessed passes).
+- Every principle in `guide/principles/*/SKILL.md` has an explicit status backed by inspected files (no guessed passes).
 - No repository files were modified unless the user requested fixes.
