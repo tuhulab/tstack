@@ -29,6 +29,8 @@ Visium HD resolves expression on dense 2–16 µm capture grids (or segmented ce
 ### 4. Define domains or niches and validate against histology
 - Build anatomical domains, cell-type labels, or spatial neighborhoods (on binned or segmented-cell data) using reproducible seeds recorded in `config/params.yaml`.
 - Overlay inferred domains and canonical lineage markers directly onto the H&E histology image to confirm anatomical plausibility; check whether any putative domain is driven by library depth, slide batch, or tissue edge artifacts (`check-confounding-before-modeling`).
+- Compute cross-subtype spatial nearest-neighbor adjacency alongside differential expression to catch transcriptionally similar but anatomically mislabeled cell types (for example, surface/edge cells annotated as an internal-organ basal layer) before downstream modeling.
+- Account for physical boundary-contact spillover in segmented cells (such as trace basement-membrane ECM transcripts in adjacent basal cells) by excluding ubiquitous boundary markers from strict cross-compartment contamination filters and flagging contact-driven gene waves rather than over-interpreting them as cell-autonomous transitions.
 - If calling cell–cell communication or ligand–receptor enrichment, verify spatial co-localization and specificity across neighboring cell types rather than reporting ubiquitous ligands as specific hits.
 
 ### 5. Aggregate to the biological unit for condition DE

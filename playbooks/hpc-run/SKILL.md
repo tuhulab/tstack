@@ -35,6 +35,7 @@ Run read-only checks to identify four things before doing any work:
 
 ### 3. Discover software stack and cluster best practices
 - Check available toolchains: `module avail` (Lmod/Environment Modules), container runtimes (`apptainer`, `singularity`, `docker`), workflow engines (`nextflow`, `snakemake`), and language managers (`R`, `uv`, `conda`/`mamba`).
+- In non-interactive agent shells, disable environment-module pagers (`MODULES_PAGER=cat PAGER=cat` and `</dev/null`) so `module load` or environment setup scripts do not hang waiting for input, and inspect existing project batch scripts (`slurm`/`pbs`) for site-specific `Rscript --vanilla` / `R_LIBS_USER` or virtualenv activation conventions before debugging package bootstrap errors.
 - Never blindly overwrite `MODULEPATH`; append or use the site's standard module tree.
 - If the cluster is unfamiliar, check the cluster's official documentation (from `/etc/motd`, host domain, or web docs) for site best practices: scratch purge policies, container image cache directories (`NXF_SINGULARITY_CACHEDIR` / `APPTAINER_CACHEDIR`), binary R package cache locations, and outbound network/proxy restrictions. Record discovered paths in `config/local.yaml` (gitignored) and cluster gotchas in `docs/` so later sessions do not rediscover them.
 

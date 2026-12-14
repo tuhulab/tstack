@@ -26,8 +26,8 @@ Also: [`/tstack-self-check`](self-check/SKILL.md) (read-only audit) · [`/tstack
 
 Every file works standalone as a concise reference and loads directly as an agent skill.
 
-**6 playbooks** (`playbooks/`) — end-to-end workflows from inputs to verified deliverables:
-[`new-project`](playbooks/new-project/SKILL.md) · [`hpc-run`](playbooks/hpc-run/SKILL.md) · [`spatial-visium-hd`](playbooks/spatial-visium-hd/SKILL.md) · [`spatial-geomx`](playbooks/spatial-geomx/SKILL.md) · [`evidence-to-report`](playbooks/evidence-to-report/SKILL.md) · [`audit-analysis`](playbooks/audit-analysis/SKILL.md)
+**8 playbooks** (`playbooks/`) — end-to-end workflows from inputs to verified deliverables:
+[`new-project`](playbooks/new-project/SKILL.md) · [`hpc-run`](playbooks/hpc-run/SKILL.md) · [`spatial-visium-hd`](playbooks/spatial-visium-hd/SKILL.md) · [`spatial-geomx`](playbooks/spatial-geomx/SKILL.md) · [`trajectory-analysis`](playbooks/trajectory-analysis/SKILL.md) · [`evidence-to-report`](playbooks/evidence-to-report/SKILL.md) · [`slide-deck`](playbooks/slide-deck/SKILL.md) · [`audit-analysis`](playbooks/audit-analysis/SKILL.md)
 
 **16 principles** (`principles/`) — one decision rule per file, enforced as invariants:
 - **Craft:** [`project-layout`](principles/project-layout/SKILL.md) · [`lock-the-environment`](principles/lock-the-environment/SKILL.md) · [`raw-outside-freeze-deliverables`](principles/raw-outside-freeze-deliverables/SKILL.md) · [`parameters-in-config`](principles/parameters-in-config/SKILL.md) · [`tests-on-a-fixture`](principles/tests-on-a-fixture/SKILL.md) · [`check-the-step-output`](principles/check-the-step-output/SKILL.md) · [`stay-sparse-at-scale`](principles/stay-sparse-at-scale/SKILL.md)
@@ -41,4 +41,4 @@ Every file works standalone as a concise reference and loads directly as an agen
 
 ---
 
-<sub>Built by [@tuhulab](https://github.com/tuhulab) · Inspired by [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) ([@poteto](https://github.com/poteto)) · 25 skills · Agent Skills & Agent Plugins ready · MIT</sub>
+<sub>Built by [@tuhulab](https://github.com/tuhulab) · Inspired by [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) ([@poteto](https://github.com/poteto)) · 27 skills · Agent Skills & Agent Plugins ready · MIT</sub>
