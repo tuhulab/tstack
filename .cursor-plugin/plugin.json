@@ -1,7 +1,7 @@
 {
   "name": "tstack",
   "displayName": "tstack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bioinformatics analysis and project craft as agent skills: statistical principles, reproducible playbooks, and verification gates.",
   "author": {
     "name": "Tu Hu",
