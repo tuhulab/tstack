@@ -17,7 +17,9 @@ Match the task to a playbook first:
 | Run heavy jobs, workflows, or transfers on HPC / cloud | `playbooks/hpc-run/SKILL.md` |
 | Analyze 10x Visium HD spatial transcriptomics data | `playbooks/spatial-visium-hd/SKILL.md` |
 | Analyze NanoString GeoMx DSP spatial data | `playbooks/spatial-geomx/SKILL.md` |
-| Build or update a Quarto report, manuscript tables, or slide deck | `playbooks/evidence-to-report/SKILL.md` |
+| Run single-cell or spatial trajectory / pseudotime analysis | `playbooks/trajectory-analysis/SKILL.md` |
+| Build or update a Quarto report, manuscript tables, or evidence summary | `playbooks/evidence-to-report/SKILL.md` |
+| Draft, compile, and verify a scientific Quarto Beamer PDF slide deck | `playbooks/slide-deck/SKILL.md` |
 | Review or critique an existing repo, notebook, or deck (read-only) | `playbooks/audit-analysis/SKILL.md` |
 | Check project compliance against all tstack rules | `self-check/SKILL.md` |
 | Capture durable lessons from a finished session | `reflect/SKILL.md` |

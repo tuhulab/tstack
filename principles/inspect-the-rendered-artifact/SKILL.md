@@ -5,7 +5,7 @@ description: Apply when a figure, Quarto report, RMarkdown document, or slide de
 
 # Inspect the rendered figure or report visually
 
-A clean compile is not verification. Render every figure, PDF, HTML report, or slide deck to its final format and visually inspect the rendered output before declaring done. Check for overlapping labels, clipped legends or margins, unreadable font sizes, broken unicode/tofu boxes, `p = 0.000` formatting, colorblind-safe encoding, and prose-to-figure concordance (every gene or sample named in prose is labeled and findable in its companion figure).
+A clean compile is not verification. Render every figure, PDF, HTML report, or slide deck to its final format and visually inspect the rendered output before declaring done. Check for overlapping labels, clipped legends or margins, duplicated or mismatched collected legends across multi-panel figures, unparsed markup tags (`<i>`, `<span>`, raw LaTeX/markdown), unreadable font sizes, broken unicode/tofu boxes, `p = 0.000` formatting, colorblind-safe encoding, and prose-to-figure concordance (every gene or sample named in prose is labeled and findable in its companion figure).
 
 ## When to apply
 
@@ -13,7 +13,7 @@ After any figure script finishes, after any Quarto/LaTeX/slide build, and again 
 
 ## Why
 
-Plotting and typesetting engines succeed silently while producing unreadable artifacts: overlapping volcano labels, legends clipped off the canvas, tables overflowing a slide frame, or p-values rounded down to `0.000`. Checking only exit code 0 ships broken visuals and undermines trust in the underlying analysis.
+Plotting and typesetting engines succeed silently while producing unreadable artifacts: overlapping volcano labels, legends clipped off the canvas or duplicated across facets, raw HTML/markdown tags printed literally after a theme override, tables overflowing a slide frame, or p-values rounded down to `0.000`. Checking only exit code 0 ships broken visuals and undermines trust in the underlying analysis.
 
 ## Example
 
